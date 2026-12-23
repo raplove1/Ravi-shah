@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasty Bites | Fresh Food</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="#" class="logo">Tasty<span>Bites</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#order">Order</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Delicious Food, <br>Delivered Fresh</h1>
+      <p>Handmade meals prepared with fresh ingredients and a lot of love.</p>
+      <a href="#menu" class="btn">View Menu</a>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <h2 class="section-title">Our Popular Dishes</h2>
+    <div class="menu-grid">
+
+      <div class="card">
+        <img src="images/burger.jpg" alt="Burger">
+        <div class="card-body">
+          <h3>Classic Burger</h3>
+          <p>Juicy beef patty, cheese, lettuce and house sauce.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 199</span>
+            <a href="#order" class="btn small order-btn" data-dish="Classic Burger">Order</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/pizza.jpg" alt="Pizza">
+        <div class="card-body">
+          <h3>Margherita Pizza</h3>
+          <p>Stone-baked with fresh mozzarella and basil.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 350</span>
+            <a href="#order" class="btn small order-btn" data-dish="Margherita Pizza">Order</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/pasta.jpg" alt="Pasta">
+        <div class="card-body">
+          <h3>Creamy Pasta</h3>
+          <p>Silky white sauce with herbs and parmesan.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 650</span>
+            <a href="#order" class="btn small order-btn" data-dish="Creamy Pasta">Order</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section class="order" id="order">
+    <h2 class="section-title">Place Your Order</h2>
+
+    <div class="order-wrapper">
+      <form class="order-form" id="orderForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <input type="text" placeholder="Delivery Address" required>
+
+        <select id="dish" required>
+          <option value="" disabled selected>Choose a dish</option>
+          <option value="Classic Burger" data-price="199">Classic Burger - Rs. 199</option>
+          <option value="Margherita Pizza" data-price="350">Margherita Pizza - Rs. 350</option>
+          <option value="Creamy Pasta" data-price="650">Creamy Pasta - Rs. 650</option>
+        </select>
+
+        <label class="qty-label">Quantity
+          <input type="number" id="qty" min="1" max="20" value="1" required>
+        </label>
+
+        <textarea rows="3" placeholder="Special instructions (optional)"></textarea>
+        <button type="submit" class="btn">Place Order</button>
+      </form>
+
+      <div class="order-summary">
+        <h3>Order Summary</h3>
+        <p>Dish: <span id="sumDish">-</span></p>
+        <p>Quantity: <span id="sumQty">1</span></p>
+        <p>Delivery: <span>Rs 50</span></p>
+        <hr>
+        <p class="total">Total: <span id="sumTotal">Rs 50</span></p>
+      </div>
+    </div>
+
+    <p class="success-msg" id="orderMsg"></p>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <img src="images/about.jpg" alt="Our kitchen">
+    <div class="about-text">
+      <h2 class="section-title left">About Us</h2>
+      <p>We started as a small family kitchen with one goal: serve food that feels like home. Every dish is made fresh daily using locally sourced ingredients.</p>
+      <a href="#contact" class="btn">Contact Us</a>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <h2 class="section-title">What Our Customers Say</h2>
+
+    <div class="review-grid" id="reviewGrid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>The burger was juicy and arrived hot. Best I've had in town!</p>
+        <h4>Sarah M.</h4>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>Fresh ingredients and super fast delivery. Highly recommend the pizza.</p>
+        <h4>David K.</h4>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★☆</div>
+        <p>The pasta is creamy and full of flavor. Will order again.</p>
+        <h4>Priya S.</h4>
+      </div>
+    </div>
+
+    <form class="review-form" id="reviewForm">
+      <h3>Write a Review</h3>
+      <input type="text" id="revName" placeholder="Your Name" required>
+
+      <div class="star-input">
+        <input type="radio" id="s5" name="rating" value="5" required><label for="s5">★</label>
+        <input type="radio" id="s4" name="rating" value="4"><label for="s4">★</label>
+        <input type="radio" id="s3" name="rating" value="3"><label for="s3">★</label>
+        <input type="radio" id="s2" name="rating" value="2"><label for="s2">★</label>
+        <input type="radio" id="s1" name="rating" value="1"><label for="s1">★</label>
+      </div>
+
+      <textarea id="revText" rows="3" placeholder="Share your experience..." required></textarea>
+      <button type="submit" class="btn">Submit Review</button>
+    </form>
+  </section>
+
+  <!-- CONTACT -->
+<form class="contact-form" id="contactForm">
+  <input type="text" placeholder="Your Name" required>
+  <input type="email" placeholder="Your Email" required>
+  <textarea rows="4" placeholder="Your Message" required></textarea>
+  <button type="submit" class="btn">Send Message</button>
+</form>
+<p class="success-msg" id="contactMsg"></p>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+
+      <div class="footer-col">
+        <h3 class="footer-logo">Tasty<span>Bites</span></h3>
+        <p>Fresh, handmade meals made with love and delivered hot to your door.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#order">Order Now</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="#order">Home Delivery</a></li>
+          <li><a href="#menu">Dine-In</a></li>
+          <li><a href="#menu">Takeaway</a></li>
+          <li><a href="#contact">Catering</a></li>
+          <li><a href="#contact">Party Orders</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Location</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Ramban Bazar, Sarlahi</p>
+        <p><i class="fa-solid fa-clock"></i> sun - mon: 10:00 AM - 6:00 PM</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><i class="fa-solid fa-phone"></i> <a href="phone:9746687973">9746687973</a></p>
+        <p><i class="fa-solid fa-envelope"></i> <a href="mailto:info@tastybites.com">info@tastybites.com</a></p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 TastyBites. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
